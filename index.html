@@ -967,7 +967,7 @@ return `<section class="band heroband"><div class="wrap hero"><div>
 <section class="band soft"><div class="wrap"><h2>เลือก Domain ที่จะเริ่มเรียน</h2>
 <p class="lede" style="color:var(--mute)">ไม่จำเป็นต้องเรียนตามลำดับ เลือก Domain ใดก็ได้ แล้วเข้าสู่ขั้นที่ต้องการได้ทันที</p>
 <div class="grid3">${DOMAINS.map(d=>`<div class="card"><div class="gnum">Domain ${d.id} · ${d.weight}%</div><h3 style="margin-top:8px">${esc(d.title)}</h3><p class="note">${esc(d.chapters)}</p>
-<div class="dlinks"><a href="#d${d.id}-guide">คู่มือหัวข้อ</a><a href="#d${d.id}-pretest">Pretest</a><a href="#d${d.id}-lessons">Lessons</a><a href="#d${d.id}-posttest">Post test</a></div></div>`).join('')}</div></div></section>
+<div class="dlinks"><a href="#d${d.id}-pretest">1 Pretest</a><a href="#d${d.id}-guide">2 คู่มือหัวข้อ</a><a href="#d${d.id}-lessons">3 Lessons</a><a href="#d${d.id}-posttest">4 Post test</a></div></div>`).join('')}</div></div></section>
 <section class="band"><div class="wrap">
 <h2>Topics to prioritise for the 2027 exam</h2>
 <p class="note">ISC2 ไม่เผยแพร่สถิติความถี่ของหัวข้อที่ออกสอบ ลำดับความสำคัญด้านล่างอนุมานจากน้ำหนัก Domain, Objective ที่เพิ่มหรือปรับใหม่ในฉบับ 2026 และหัวข้อที่ปรากฏข้ามหลาย Domain</p>
@@ -986,7 +986,7 @@ return `<section class="band heroband"><div class="wrap hero"><div>
 <section class="band soft"><div class="wrap"><h2>Study guide chapters mapped to domains</h2><div class="tblw"><table class="stack"><thead><tr><th>Domain</th><th>Title</th><th>OSG chapters and supplements</th></tr></thead><tbody>${map}</tbody></table></div>
 <p class="note">หนังสือ OSG 2022 ครอบคลุม 36 จาก 38 Objective ของ Outline 2026 ส่วน Objective 1.6 และ 2.9 ใช้เอกสารเสริม NIST AI RMF, OWASP LLM Top 10 และ CISA AI Data Security</p></div></section>`}
 
-function dhead(d,tab){const t=[['guide','คู่มือหัวข้อบทเรียน'],['pretest','1 Pretest'],['lessons','2 Lessons'],['posttest','3 Post test']];
+function dhead(d,tab){const t=[['pretest','1 Pretest'],['guide','2 คู่มือหัวข้อและ Mind map'],['lessons','3 Lessons'],['posttest','4 Post test']];
 return `<section class="band dhead"><div class="ico">${ART.ico[d.id-1]}</div><div class="wrap"><div class="meta">Domain ${d.id} · ${d.weight}% of the exam · ${esc(d.chapters)}</div><h1>${esc(d.title)}</h1>
 <nav class="tabs" aria-label="Domain steps">${t.map(([k,n])=>`<a href="#d${d.id}-${k}" ${tab===k?'aria-current="page"':''}>${n}</a>`).join('')}</nav></div></section>`}
 
@@ -996,13 +996,13 @@ const cards=d.lessons.map((l,k)=>{const t=th[k]||{s:'',w:'',k:[]};return `<artic
 <p style="margin-bottom:.3em"><b>ประเด็นที่ต้องจำ</b></p><ul>${t.k.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
 <p style="margin:0"><a href="#d${d.id}-lesson-${k+1}">อ่านบทเรียนฉบับเต็มของหัวข้อนี้</a></p></article>`}).join('');
 return dhead(d,'guide')+`<section class="band"><div class="wrap">
-<h2>คู่มือหัวข้อบทเรียนใน Domain ${d.id}</h2>
+<div class="card soft" style="margin-bottom:24px"><h3>ทำ Pretest ก่อนเริ่มเรียน</h3><p>แนะนำให้ทำ Pretest ${d.pre.terms.length} คำ ตามด้วยบทเรียน ${d.lessons.length} หัวข้อ และจบด้วย Post Test 30 ข้อ</p><p style="margin:0"><a class="btn" style="text-decoration:none;display:inline-flex" href="#d${d.id}-pretest">เริ่ม Pretest</a></p></div><h2>คู่มือหัวข้อบทเรียนใน Domain ${d.id}</h2>
 <p class="lede" style="color:var(--mute)">หน้านี้อธิบายเป็นภาษาไทยว่าแต่ละหัวข้อใน Domain นี้ว่าด้วยเรื่องอะไร สำคัญต่อการสอบอย่างไร และมีประเด็นใดที่ต้องจำ ก่อนเข้าสู่บทเรียนฉบับเต็ม</p>
 <h3>หัวข้อที่ควรเน้นสำหรับปี 2027</h3><ul class="hot">${d.hot.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>
 <p class="note" style="margin-top:10px">อนุมานจากน้ำหนัก Domain และการเปลี่ยนแปลงใน Outline 2026 ไม่ใช่สถิติจาก ISC2</p>
 <h3 style="margin-top:28px">Mind map ของ Domain ${d.id}</h3><p class="note">แผนผังแสดง Objective ทั้งหมดตาม Outline 2026 และแนวคิดหลักที่ต้องรู้ในแต่ละ Objective</p><div class="mmw"><svg class="mm" data-d="${d.id}" role="img" aria-label="Mind map of Domain ${d.id} objectives and key concepts"></svg></div>
 <div class="glist">${cards}</div>
-<div class="card soft" style="margin-top:24px"><h3>ลำดับการเรียนที่แนะนำ</h3><p>เริ่มจาก Pretest ${d.pre.terms.length} คำ ตามด้วยบทเรียน ${d.lessons.length} หัวข้อ และจบด้วย Post Test 30 ข้อ</p><p style="margin:0"><a class="btn" style="text-decoration:none;display:inline-flex" href="#d${d.id}-pretest">เริ่ม Pretest</a></p></div></div></section>`}
+</div></section>`}
 
 function pretest(d){
 const st=S.pre[d.id]=S.pre[d.id]||{a:[],chk:false,m:[]};
@@ -1013,7 +1013,7 @@ const ref=st.chk?`<div class="ref"><b>Reference meaning:</b> ${esc(t[1])}${g?`<d
 return `<div class="titem"><label for="pt${d.id}-${k}">${k+1}. ${esc(t[0])}</label><textarea id="pt${d.id}-${k}" data-pi="${k}" placeholder="Write the meaning in English" ${st.chk?'readonly':''}>${esc(st.a[k]||'')}</textarea>${ref}</div>`}).join('');
 const n=d.pre.terms.length,filled=d.pre.terms.filter((_,k)=>(st.a[k]||'').trim()).length;
 const got=st.m.filter(x=>x===1).length;
-const res=st.chk?`<div class="card soft" style="margin:20px 0"><div class="kpi">${got} / ${n}</div><p>คะแนนเริ่มต้นคำนวณจาก Key ideas (ตั้งแต่ครึ่งหนึ่งขึ้นไปถือว่าถูก) ปรับได้ด้วยปุ่มประเมินตนเองในแต่ละข้อ คำที่ยังต้องทบทวนจะเน้นในบทเรียน</p><p><button type="button" class="ghost" id="preReset">Try the pretest again</button> <a class="btn" style="text-decoration:none;display:inline-flex" href="#d${d.id}-lessons">Go to lessons</a></p></div>`:'';
+const res=st.chk?`<div class="card soft" style="margin:20px 0"><div class="kpi">${got} / ${n}</div><p>คะแนนเริ่มต้นคำนวณจาก Key ideas (ตั้งแต่ครึ่งหนึ่งขึ้นไปถือว่าถูก) ปรับได้ด้วยปุ่มประเมินตนเองในแต่ละข้อ คำที่ยังต้องทบทวนจะเน้นในบทเรียน</p><p><button type="button" class="ghost" id="preReset">Try the pretest again</button> <a class="btn" style="text-decoration:none;display:inline-flex" href="#d${d.id}-guide">ไปที่คู่มือหัวข้อและ Mind map</a></p></div>`:'';
 return dhead(d,'pretest')+`<section class="band"><div class="wrap">
 <h2>Vocabulary pretest: ${esc(d.pre.title)}</h2>
 <p class="note">อ่านบทความด้านล่าง แล้วเขียนความหมายของศัพท์ที่ไฮไลต์ (หมายเลขกำกับ) เป็นภาษาอังกฤษด้วยคำของตนเอง เมื่อกดตรวจ ระบบจะแสดงความหมายอ้างอิง คำแปลไทยจากอภิธานศัพท์ และ Key ideas ที่พบในคำตอบ</p>
@@ -1099,7 +1099,7 @@ const mmRO=new ResizeObserver(es=>{for(const e of es)drawMM(e.target)});
 let cur={v:'home',d:null,tab:''};
 function route(){const h=(location.hash||'#home').slice(1);let lm=h.match(/^d([1-6])-lesson-(\d+)$/);if(lm){S.lesson[lm[1]]=Math.max(0,+lm[2]-1);history.replaceState(null,'','#d'+lm[1]+'-lessons')}
 let m=lm?['', lm[1],'lessons']:h.match(/^d([1-6])(?:-(pretest|lessons|posttest|guide))?$/);
-if(m){cur={v:'d',d:DOMAINS.find(x=>x.id==m[1]),tab:m[2]||'guide'}}else if(h==='glossary')cur={v:'g'};else cur={v:'home'};
+if(m){cur={v:'d',d:DOMAINS.find(x=>x.id==m[1]),tab:m[2]||'pretest'}}else if(h==='glossary')cur={v:'g'};else cur={v:'home'};
 render(true)}
 function render(top){const M=$('#main');$('#nav').innerHTML=navHtml(cur.v==='d'?'d'+cur.d.id:cur.v==='g'?'glossary':'home');
 if(cur.v==='home')M.innerHTML=home();else if(cur.v==='g'){M.innerHTML=glossary();drawGloss()}
