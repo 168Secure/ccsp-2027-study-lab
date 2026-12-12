@@ -91,6 +91,17 @@ textarea{min-height:72px;resize:vertical}
 .lnav button{background:transparent;color:var(--blue)}
 .lnav button[aria-pressed=true]{background:var(--blue2);color:#fff}
 .lesson{max-width:900px}
+.mmw{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--soft);margin-bottom:8px}
+svg.mm{width:100%;display:block;font-family:Inter,"Noto Sans Thai",sans-serif}
+.mml{fill:none;stroke:var(--blue);stroke-width:1.6;opacity:.55}
+.mmd{fill:var(--blue)}
+.mmt{fill:var(--ink);font-size:14px}
+.mmb{fill:var(--blue2)}
+.mmbt{fill:#fff;font-size:14px;font-weight:600}
+.mmc{fill:#1f5fa8}
+.mmct{fill:#fff;font-size:15px;font-weight:600}
+.mmk{font-size:13px;fill:#d6e4f5;font-weight:400}
+
 .pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin-bottom:16px}
 .pick a{display:grid;gap:2px;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;min-height:44px}
 .pick a:hover{background:rgba(255,255,255,.18)}
@@ -881,6 +892,47 @@ const TH={
 {s:"หัวข้อนี้ว่าด้วยการจ้างบริการภายนอกและการออกแบบสัญญา Cloud ได้แก่ SLA, MSA, SOW, การบริหาร Vendor, ข้อสัญญาสำคัญ (Right to audit, Termination, Data ownership, Security requirements) และการบริหาร Supply chain ตาม ISO/IEC 27036",w:"ข้อสอบจะให้สถานการณ์ที่ CSP ไม่ยอมให้ลูกค้าเข้าตรวจ หรือความเสี่ยงที่ผู้ให้บริการรายเล็กจะปิดกิจการ แล้วถามข้อสัญญาที่เหมาะสม",k:["ใช้รายงานอิสระแทนการเข้าตรวจด้วยตนเอง","Escrow ลดความเสี่ยงด้าน Vendor viability","Outline 2026 เพิ่ม Data ownership และ Security requirements"]}
 ]};
 
+const MM={
+1:[["1.1 Cloud concepts",["Essential characteristics (6)","Roles: CSC, CSP, CSB","Building blocks"]],
+["1.2 Reference architecture",["IaaS, PaaS, SaaS","Deployment models","Shared considerations"]],
+["1.3 Security concepts",["Crypto-shredding","Virtualization isolation","Immutable, hardening"]],
+["1.4 Secure design",["BIA, CBA, ROI","BC/DR planning","Secure by design"]],
+["1.5 Evaluate CSPs",["ISO/IEC 27017","Common Criteria (EAL)","FIPS 140-2/140-3"]],
+["1.6 AI/ML (new)",["Threat detection, SOAR","Data source validation","Ethics, EU AI Act, AI RMF"]]],
+2:[["2.1 Data concepts",["Lifecycle: Create to Destroy","Data dispersion","Data flows (DFD)"]],
+["2.2 Storage",["Object, Volume","Ephemeral, Raw, Long-term","Storage threats"]],
+["2.3 Data security tech",["Encryption, keys, HSM","Tokenization, masking","Hashing, DLP"]],
+["2.4 Data discovery",["Structured","Semi-structured","Unstructured, location"]],
+["2.5 Classification",["Policies, data owner","Data mapping","Labeling and tagging"]],
+["2.6 IRM",["Data rights","Provisioning","Certificate revocation"]],
+["2.7 Retention",["Retention policy","Deletion, archiving","Legal hold"]],
+["2.8 Auditability",["When, where, who, what","SIEM, log integrity","Chain of custody"]],
+["2.9 AI/ML data (new)",["Poisoning, inversion","Differential privacy","Provenance, validation"]]],
+3:[["3.1 Infrastructure",["Management plane","Compute, storage, network","Hypervisor Type 1/2"]],
+["3.2 Data centre",["Uptime tiers I-IV","Power, HVAC","Multivendor pathways"]],
+["3.3 Risk analysis",["Lock-in, lock-out","Virtualization risks","Avoid, mitigate, transfer, share, accept"]],
+["3.4 Security controls",["Physical, environmental","IAA: ABAC, RBAC, MFA","Log correlation, packet capture"]],
+["3.5 BC/DR",["RTO, RPO, RSL, MTD","Hot, warm, cold site","Tabletop to full interruption"]]],
+4:[["4.1 Awareness",["OWASP Top 10, CWE","API Top 10, ASVS","LLM Top 10"]],
+["4.2 Secure SDLC",["Phases","Waterfall, Agile","Business requirements"]],
+["4.3 Apply SDLC",["STRIDE, DREAD","PASTA, ATASM","Cloud-specific risks"]],
+["4.4 Assurance",["SAST, DAST, IAST","CI/CD testing","Abuse cases, QA"]],
+["4.5 Verified software",["SBOM, SCA","Integrity, authenticity","Licensing"]],
+["4.6 Architecture",["WAF, DAM, API gateway","Load balancer","Docker, Kubernetes"]],
+["4.7 IAM",["SAML, OAuth, OIDC","SSO, MFA, CASB","Secrets, keys, certificates"]]],
+5:[["5.1 Build",["TPM, HSM","Management plane tools","Secure by default"]],
+["5.2 Operate",["Bastion, jumpbox, SSO","VLAN, DNSSEC, segmentation","Patching, hardening"]],
+["5.3 ITSM controls",["Change, CAB","Incident vs problem","CMDB, SLA, OLA"]],
+["5.4 Forensics",["Order of volatility","Chain of custody","ISO/IEC 27037"]],
+["5.5 Communication",["Vendors, customers","Partners","Regulators"]],
+["5.6 Security ops",["SOC, SIEM","Threat intelligence, IR","Pentest, vuln assessment"]]],
+6:[["6.1 Legal",["Conflicting laws","eDiscovery ISO/IEC 27050","Forensics 27037-27043"]],
+["6.2 Privacy",["Controller, processor","GDPR, PDPA, HIPAA","ISO/IEC 27018, GAPP, PIA"]],
+["6.3 Audit",["SOC 1/2/3, Type I/II","Scope restrictions","Gap analysis, RCSA"]],
+["6.4 ERM",["Data roles (5)","ALE = SLE x ARO","KRI, appetite"]],
+["6.5 Contracts",["MSA, SLA, SOW","Right to audit","Data ownership, escrow"]]]
+};
+
 </script>
 <script>
 {
@@ -948,6 +1000,7 @@ return dhead(d,'guide')+`<section class="band"><div class="wrap">
 <p class="lede" style="color:var(--mute)">หน้านี้อธิบายเป็นภาษาไทยว่าแต่ละหัวข้อใน Domain นี้ว่าด้วยเรื่องอะไร สำคัญต่อการสอบอย่างไร และมีประเด็นใดที่ต้องจำ ก่อนเข้าสู่บทเรียนฉบับเต็ม</p>
 <h3>หัวข้อที่ควรเน้นสำหรับปี 2027</h3><ul class="hot">${d.hot.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>
 <p class="note" style="margin-top:10px">อนุมานจากน้ำหนัก Domain และการเปลี่ยนแปลงใน Outline 2026 ไม่ใช่สถิติจาก ISC2</p>
+<h3 style="margin-top:28px">Mind map ของ Domain ${d.id}</h3><p class="note">แผนผังแสดง Objective ทั้งหมดตาม Outline 2026 และแนวคิดหลักที่ต้องรู้ในแต่ละ Objective</p><div class="mmw"><svg class="mm" data-d="${d.id}" role="img" aria-label="Mind map of Domain ${d.id} objectives and key concepts"></svg></div>
 <div class="glist">${cards}</div>
 <div class="card soft" style="margin-top:24px"><h3>ลำดับการเรียนที่แนะนำ</h3><p>เริ่มจาก Pretest ${d.pre.terms.length} คำ ตามด้วยบทเรียน ${d.lessons.length} หัวข้อ และจบด้วย Post Test 30 ข้อ</p><p style="margin:0"><a class="btn" style="text-decoration:none;display:inline-flex" href="#d${d.id}-pretest">เริ่ม Pretest</a></p></div></div></section>`}
 
@@ -1026,6 +1079,23 @@ const rows=GLOSS.filter(g=>(!dd||String(g[2])===dd)&&(!q||(g[0]+' '+g[1]+' '+g[4
 $('#gcount').textContent=rows.length+' terms shown';
 $('#gbody').innerHTML=rows.slice(0,300).map(g=>`<tr><td>${esc(g[0])}${g[1]?' ('+esc(g[1])+')':''}</td><td>${esc(g[3])}</td><td>${esc(g[4])}</td><td><b>${esc(g[5])}</b><br><span class="note">${esc(g[6])}</span></td></tr>`).join('')}
 
+
+function wrapT(t,max){const w=t.split(' '),L=[];let c='';for(const x of w){if((c+' '+x).trim().length>max&&c){L.push(c);c=x}else c=(c+' '+x).trim()}if(c)L.push(c);return L}
+function drawMM(svg){const id=+svg.dataset.d,d=DOMAINS.find(x=>x.id===id),br=MM[id];if(!br)return;const w=svg.clientWidth;if(!w)return;
+let o='',H=0;const R=26;
+if(w>=640){const cw=Math.min(200,w*.2),bx=cw+56,bw=Math.min(240,w*.27),lx=bx+bw+44;
+const blocks=br.map(b=>b[1].length*R+22);H=blocks.reduce((a,b)=>a+b,0)+20;const cy=H/2;let top=10;
+const tl=wrapT(d.title,Math.max(10,Math.floor(cw/9)));const ch=Math.max(70,tl.length*20+44);
+br.forEach((b,i)=>{const yb=top+blocks[i]/2;
+o+=`<path d="M${cw} ${cy} C${cw+34} ${cy},${bx-34} ${yb},${bx} ${yb}" class="mml"/>`;
+b[1].forEach((l,j)=>{const yl=top+11+j*R+R/2;o+=`<path d="M${bx+bw} ${yb} C${bx+bw+24} ${yb},${lx-24} ${yl},${lx-6} ${yl}" class="mml"/><circle cx="${lx}" cy="${yl}" r="4.5" class="mmd"/><text x="${lx+12}" y="${yl+5}" class="mmt">${esc(l)}</text>`});
+o+=`<rect x="${bx}" y="${yb-18}" width="${bw}" height="36" rx="18" class="mmb"/><text x="${bx+bw/2}" y="${yb+5}" text-anchor="middle" class="mmbt">${esc(b[0])}</text>`;top+=blocks[i]});
+o=`<rect x="1" y="${cy-ch/2}" width="${cw-2}" height="${ch}" rx="16" class="mmc"/><text text-anchor="middle" class="mmct"><tspan x="${cw/2}" y="${cy-ch/2+26}" class="mmk">Domain ${id} · ${d.weight}%</tspan>${tl.map((t,k)=>`<tspan x="${cw/2}" y="${cy-ch/2+50+k*20}">${esc(t)}</tspan>`).join('')}</text>`+o}
+else{let y=0;o+=`<rect x="0" y="0" width="${w}" height="58" rx="14" class="mmc"/><text x="${w/2}" y="24" text-anchor="middle" class="mmct mmk">Domain ${id} · ${d.weight}%</text><text x="${w/2}" y="45" text-anchor="middle" class="mmct">${esc(d.title.length>40?d.title.slice(0,38)+'...':d.title)}</text>`;y=74;
+br.forEach(b=>{o+=`<path d="M14 58 V${y+17}" class="mml"/><rect x="24" y="${y}" width="${w-24}" height="34" rx="17" class="mmb"/><text x="40" y="${y+22}" class="mmbt">${esc(b[0])}</text>`;const y0=y+34;y+=40;
+b[1].forEach(l=>{o+=`<path d="M40 ${y0} V${y+13} H52" class="mml"/><circle cx="58" cy="${y+13}" r="4" class="mmd"/><text x="70" y="${y+18}" class="mmt">${esc(l)}</text>`;y+=R});y+=10});H=y}
+svg.setAttribute('viewBox',`0 0 ${w} ${H}`);svg.setAttribute('height',H);svg.innerHTML=o}
+const mmRO=new ResizeObserver(es=>{for(const e of es)drawMM(e.target)});
 let cur={v:'home',d:null,tab:''};
 function route(){const h=(location.hash||'#home').slice(1);let lm=h.match(/^d([1-6])-lesson-(\d+)$/);if(lm){S.lesson[lm[1]]=Math.max(0,+lm[2]-1);history.replaceState(null,'','#d'+lm[1]+'-lessons')}
 let m=lm?['', lm[1],'lessons']:h.match(/^d([1-6])(?:-(pretest|lessons|posttest|guide))?$/);
@@ -1034,6 +1104,7 @@ render(true)}
 function render(top){const M=$('#main');$('#nav').innerHTML=navHtml(cur.v==='d'?'d'+cur.d.id:cur.v==='g'?'glossary':'home');
 if(cur.v==='home')M.innerHTML=home();else if(cur.v==='g'){M.innerHTML=glossary();drawGloss()}
 else{const d=cur.d;M.innerHTML=cur.tab==='pretest'?pretest(d):cur.tab==='lessons'?lessons(d):cur.tab==='posttest'?posttest(d):overview(d)}
+document.querySelectorAll('svg.mm').forEach(x=>{drawMM(x);mmRO.observe(x)});
 if(top)window.scrollTo(0,0)}
 function scrollQ(){const c=document.querySelector('.qcard,.lesson');if(c&&c.getBoundingClientRect().top<0)c.scrollIntoView()}
 
